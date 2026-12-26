@@ -1,0 +1,58 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Veida AI Image Generation & Remote MCP Bridge",
+    "version": "1.0.0",
+    "description": "OpenAPI 3.1 manifest describing Veida AI hosted Streamable HTTP MCP endpoint and multi-model image workflows."
+  },
+  "servers": [
+    {
+      "url": "https://veida.ai"
+    }
+  ],
+  "paths": {
+    "/api/mcp": {
+      "post": {
+        "operationId": "callMcpRpc",
+        "summary": "Send JSON-RPC 2.0 request to Veida AI hosted Streamable HTTP MCP server",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload"
+          }
+        }
+      }
+    }
+  }
+}

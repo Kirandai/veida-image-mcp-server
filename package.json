@@ -1,0 +1,32 @@
+{
+  "name": "veida-image-mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js Streamable HTTP MCP bridge, stdio proxy, and OpenAPI 3.1 SDK for Veida AI multi-model image generation (https://veida.ai/api/mcp).",
+  "type": "module",
+  "main": "src/client.mjs",
+  "bin": {
+    "veida-mcp-bridge": "bin/veida-mcp-bridge.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/client.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "homepage": "https://veida.ai/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kirandai/veida-image-mcp-server"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "streamable-http",
+    "ai-image-generator",
+    "gpt-image",
+    "nano-banana",
+    "seedream",
+    "veida-ai"
+  ]
+}
